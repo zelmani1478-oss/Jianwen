@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>见闻 WEEKLY · VOL.001（2026年12月6日刊）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE5;
+      --ink: #181715;
+      --ink-soft: #4A463F;
+      --ink-muted: #7C766C;
+      --border: #E2DDD3;
+      --border-dark: #252320;
+      --accent: #B3402A;
+      --accent-soft: #F3E5E1;
+      --aqua: #3E8E99;
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max-w: 1240px;
+      --radius: 2px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body { line-height: 1.7; font-size: 15px; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* Reading Progress Bar */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: var(--accent); z-index: 1000; transition: width 0.08s linear;
+    }
+
+    /* Top Masthead */
+    .masthead {
+      border-bottom: 1px solid var(--border-dark);
+      background: var(--bg);
+      padding: 28px 24px 20px;
+    }
+    .masthead-inner { max-width: var(--max-w); margin: 0 auto; }
+    .masthead-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em;
+      color: var(--ink-muted); text-transform: uppercase;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 8px;
+    }
+    .masthead-title-row {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding: 22px 0 10px; gap: 24px; flex-wrap: wrap;
+    }
+    .brand-title {
+      font-family: var(--serif); font-size: clamp(36px, 5.2vw, 62px);
+      font-weight: 700; letter-spacing: 0.04em; line-height: 1.05;
+      color: var(--ink);
+    }
+    .brand-title span {
+      font-family: var(--mono); font-size: 0.34em; font-weight: 500;
+      letter-spacing: 0.16em; vertical-align: super; margin-left: 10px;
+      color: var(--accent);
+    }
+    .brand-tagline {
+      max-width: 420px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.65;
+    }
+
+    /* Sticky Navigation & Utility Bar */
+    .nav-bar {
+      position: sticky; top: 0; z-index: 900;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 10px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 4px; overflow-x: auto;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      font-size: 13px; font-weight: 500; color: var(--ink-soft);
+      padding: 6px 11px; border-radius: 2px; white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--ink); background: var(--surface-alt);
+    }
+    .nav-link .num {
+      font-family: var(--mono); font-size: 11px; color: var(--accent); margin-right: 4px;
+    }
+
+    .nav-tools { display: flex; align-items: center; gap: 10px; }
+    .search-box {
+      position: relative; display: flex; align-items: center;
+    }
+    .search-box input {
+      width: 210px; padding: 6px 28px 6px 12px; font-size: 13px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); border-radius: 2px; outline: none; font-family: var(--sans);
+      transition: border-color 0.2s, width 0.2s;
+    }
+    .search-box input:focus { border-color: var(--ink); width: 250px; }
+    .search-clear {
+      position: absolute; right: 8px; background: none; border: none;
+      color: var(--ink-muted); cursor: pointer; font-size: 15px; display: none;
+    }
+
+    /* Filter Strip */
+    .filter-strip {
+      max-width: var(--max-w); margin: 0 auto; padding: 14px 24px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      border: 1px solid var(--border); background: transparent; color: var(--ink-soft);
+      font-size: 12px; padding: 4px 12px; cursor: pointer; border-radius: 999px;
+      font-family: var(--sans); transition: all 0.16s ease;
+    }
+    .pill:hover { border-color: var(--ink); color: var(--ink); }
+    .pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .issue-count {
+      font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted);
+    }
+
+    /* Main Container */
+    main { max-width: var(--max-w); margin: 0 auto; padding: 28px 24px 80px; }
+
+    /* Section Header */
+    .section-block { margin-top: 68px; scroll-margin-top: 76px; }
+    .section-block:first-child { margin-top: 16px; }
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      border-top: 2px solid var(--border-dark); padding-top: 14px; margin-bottom: 28px;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .section-title-wrap { display: flex; align-items: baseline; gap: 12px; }
+    .section-num {
+      font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--accent);
+    }
+    .section-title {
+      font-family: var(--serif); font-size: 26px; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .section-en {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em;
+      color: var(--ink-muted); text-transform: uppercase;
+    }
+    .section-desc { font-size: 13px; color: var(--ink-muted); }
+
+    /* Shared Media Frame & Fallback */
+    .media-frame {
+      position: relative; width: 100%; overflow: hidden;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .media-frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .media-frame.contain img { object-fit: contain; background: #fff; padding: 10px; }
+    .media-caption {
+      font-size: 11.5px; color: var(--ink-muted); margin-top: 7px;
+      font-family: var(--mono); line-height: 1.45;
+    }
+    .fallback-plate {
+      width: 100%; height: 100%; min-height: 200px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 22px; background: linear-gradient(135deg, #ECE8DF 0%, #E2DDD2 100%);
+      color: var(--ink);
+    }
+    .fallback-plate .fp-top {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+      color: var(--accent); text-transform: uppercase;
+      display: flex; justify-content: space-between;
+    }
+    .fallback-plate .fp-title {
+      font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.35;
+      margin: 18px 0;
+    }
+    .fallback-plate .fp-foot {
+      font-family: var(--mono); font-size: 11px; color: var(--ink-muted);
+      border-top: 1px solid rgba(24,23,21,0.12); padding-top: 8px;
+    }
+
+    /* Tag & Meta Styles */
+    .meta-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-family: var(--sans); font-size: 11px; font-weight: 500;
+      padding: 2px 8px; background: var(--surface-alt); color: var(--ink-soft);
+      border-radius: 2px;
+    }
+    .tag.accent { background: var(--accent-soft); color: var(--accent); }
+    .source-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12.5px; font-weight: 500; color: var(--accent);
+      border-bottom: 1px solid transparent; transition: border-color 0.18s;
+    }
+    .source-link:hover { border-bottom-color: var(--accent); }
+
+    /* 01 COVER STORY */
+    .cover-spread {
+      background: var(--surface); border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1.15fr 1fr; overflow: hidden;
+    }
+    .cover-visual { position: relative; min-height: 460px; background: #1e1d1b; }
+    .cover-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .cover-visual-credit {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 12px 18px; background: linear-gradient(transparent, rgba(24,23,21,0.78));
+      color: rgba(255,255,255,0.88); font-size: 11.5px; font-family: var(--mono);
+    }
+    .cover-body { padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; }
+    .cover-kicker {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 14px;
+    }
+    .cover-headline {
+      font-family: var(--serif); font-size: clamp(24px, 2.7vw, 34px);
+      font-weight: 700; line-height: 1.28; margin-bottom: 16px;
+    }
+    .cover-deck {
+      font-size: 15px; color: var(--ink-soft); line-height: 1.75; margin-bottom: 22px;
+    }
+    .cover-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 14px 0; margin-bottom: 22px;
+    }
+    .stat-num { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--ink); }
+    .stat-label { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+    .cover-analysis {
+      background: var(--bg); border-left: 3px solid var(--accent);
+      padding: 16px 18px; margin-bottom: 22px; font-size: 13.8px; color: var(--ink-soft);
+    }
+    .cover-analysis strong { color: var(--ink); display: block; margin-bottom: 6px; font-size: 13px; }
+    .cover-detail-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      background: var(--surface); border: 1px solid var(--border); border-top: none;
+      padding: 28px 40px; font-size: 14.2px; color: var(--ink-soft);
+    }
+    .cover-detail-cols h4 {
+      font-family: var(--serif); font-size: 15.5px; color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    /* 02 MARKETING WATCH */
+    .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .case-card {
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .case-card .media-frame { aspect-ratio: 16 / 10; border: none; border-bottom: 1px solid var(--border); }
+    .case-card:hover .media-frame img { transform: scale(1.03); }
+    .case-content { padding: 24px 26px 26px; flex: 1; display: flex; flex-direction: column; }
+    .case-title {
+      font-family: var(--serif); font-size: 20px; font-weight: 700;
+      line-height: 1.35; margin-bottom: 12px;
+    }
+    .case-summary { font-size: 14px; color: var(--ink-soft); margin-bottom: 16px; }
+    .case-breakdown {
+      border-top: 1px dashed var(--border); padding-top: 14px; margin-top: auto;
+      display: grid; gap: 8px; font-size: 13px; color: var(--ink-soft);
+    }
+    .case-breakdown div b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+    .case-foot {
+      margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-muted);
+    }
+
+    .brief-strip-title {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em;
+      color: var(--ink-muted); text-transform: uppercase;
+      margin: 34px 0 16px; display: flex; align-items: center; gap: 10px;
+    }
+    .brief-strip-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .brief-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .brief-card {
+      background: var(--surface); border: 1px solid var(--border); padding: 18px;
+      display: flex; flex-direction: column;
+    }
+    .brief-card .media-frame { aspect-ratio: 16/10; margin-bottom: 14px; }
+    .brief-card h3 { font-family: var(--serif); font-size: 16px; line-height: 1.4; margin-bottom: 8px; }
+    .brief-card p { font-size: 13px; color: var(--ink-soft); margin-bottom: 14px; flex: 1; }
+
+    /* 03 BUSINESS & PLATFORMS */
+    .biz-lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .biz-lead {
+      background: var(--surface); border: 1px solid var(--border); padding: 28px;
+      display: flex; flex-direction: column;
+    }
+    .biz-kpi-row {
+      display: flex; gap: 24px; padding: 14px 0; margin: 12px 0 16px;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .biz-kpi-val { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--accent); }
+    .biz-kpi-lbl { font-size: 11.5px; color: var(--ink-muted); }
+    .biz-lead h3 { font-family: var(--serif); font-size: 21px; line-height: 1.35; margin-bottom: 10px; }
+    .biz-lead p { font-size: 14px; color: var(--ink-soft); margin-bottom: 14px; }
+
+    .biz-ticker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .biz-ticker {
+      background: var(--surface); border-top: 2px solid var(--ink);
+      border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); border-left: 1px solid var(--border);
+      padding: 20px; display: flex; flex-direction: column;
+    }
+    .biz-ticker .media-frame { aspect-ratio: 16/9; margin-bottom: 14px; }
+    .biz-ticker h3 { font-family: var(--serif); font-size: 17px; line-height: 1.4; margin-bottom: 8px; }
+    .biz-ticker p { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 14px; flex: 1; }
+
+    /* 04 CREATIVE ARCHIVE */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px;
+    }
+    .gallery-item {
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .gallery-item.span-7 { grid-column: span 7; }
+    .gallery-item.span-5 { grid-column: span 5; }
+    .gallery-item.span-4 { grid-column: span 4; }
+    .gallery-item.span-6 { grid-column: span 6; }
+    .gallery-item .media-frame { border: none; border-bottom: 1px solid var(--border); aspect-ratio: 16 / 10; }
+    .gallery-item.span-7 .media-frame { aspect-ratio: 16 / 9; }
+    .gallery-item:hover .media-frame img { transform: scale(1.03); }
+    .gallery-body { padding: 20px 22px; flex: 1; display: flex; flex-direction: column; }
+    .gallery-body h3 { font-family: var(--serif); font-size: 18px; line-height: 1.38; margin-bottom: 8px; }
+    .gallery-body .en-sub { font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); margin-bottom: 10px; }
+    .gallery-body p { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 14px; flex: 1; }
+
+    /* 05 LONGREADS */
+    .longread-list { display: flex; flex-direction: column; gap: 20px; }
+    .longread-item {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 28px 32px; display: grid; grid-template-columns: 56px 1fr 240px;
+      gap: 24px; align-items: start;
+    }
+    .longread-item.no-thumb { grid-template-columns: 56px 1fr; }
+    .lr-index {
+      font-family: var(--serif); font-size: 32px; font-weight: 700;
+      color: var(--border); line-height: 1;
+    }
+    .lr-body h3 { font-family: var(--serif); font-size: 21px; line-height: 1.35; margin-bottom: 6px; }
+    .lr-en { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); margin-bottom: 10px; }
+    .lr-summary { font-size: 14.2px; color: var(--ink-soft); margin-bottom: 14px; }
+    .lr-reason {
+      border-left: 2px solid var(--accent); padding-left: 14px;
+      font-size: 13.5px; color: var(--ink); margin-bottom: 14px;
+    }
+    .lr-reason span { color: var(--accent); font-weight: 600; margin-right: 6px; }
+    .lr-thumb .media-frame { aspect-ratio: 4 / 3; }
+
+    /* 06 LITERARY SHELF */
+    .shelf-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+    .book-card {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 18px; display: flex; flex-direction: column;
+    }
+    .book-jacket {
+      aspect-ratio: 2 / 3; margin-bottom: 16px; padding: 18px 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; box-shadow: 4px 6px 14px rgba(24,23,21,0.10);
+      border-left: 5px solid rgba(0,0,0,0.18);
+    }
+    .book-jacket.tone-1 { background: #26332D; color: #F2EFE9; }
+    .book-jacket.tone-2 { background: #E9E2D2; color: #1E1C1A; }
+    .book-jacket.tone-3 { background: #253447; color: #EFF3F6; }
+    .book-jacket.tone-4 { background: #8F3D2E; color: #FAF6F0; }
+    .book-jacket.tone-5 { background: #3E595E; color: #F4F7F6; }
+    .bj-pub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; opacity: 0.78; }
+    .bj-title { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.3; margin: 12px 0; }
+    .bj-author { font-size: 12px; opacity: 0.88; border-top: 1px solid currentColor; padding-top: 8px; }
+    .book-card h3 { font-family: var(--serif); font-size: 16.5px; margin-bottom: 4px; }
+    .book-meta { font-size: 12px; color: var(--ink-muted); margin-bottom: 10px; }
+    .book-desc { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; flex: 1; }
+    .book-val { font-size: 12.5px; color: var(--ink); background: var(--bg); padding: 8px 10px; margin-bottom: 12px; }
+
+    /* 07 WORLD CURIOSITIES */
+    .world-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
+    .world-card {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 24px; display: flex; flex-direction: column;
+    }
+    .world-card.span-6 { grid-column: span 6; }
+    .world-card.span-4 { grid-column: span 4; }
+    .world-card .media-frame { aspect-ratio: 16 / 10; margin-bottom: 16px; }
+    .world-card h3 { font-family: var(--serif); font-size: 18.5px; line-height: 1.38; margin-bottom: 6px; }
+    .world-card .en-sub { font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); margin-bottom: 10px; }
+    .world-card p { font-size: 13.8px; color: var(--ink-soft); margin-bottom: 14px; flex: 1; }
+
+    /* Footer */
+    footer {
+      border-top: 2px solid var(--border-dark); background: var(--surface);
+      padding: 36px 24px; margin-top: 40px;
+    }
+    .footer-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-brand { font-family: var(--serif); font-size: 22px; font-weight: 700; }
+    .footer-note { font-size: 12.5px; color: var(--ink-muted); margin-top: 6px; max-width: 560px; }
+    .footer-colophon { font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); text-align: right; }
+
+    /* Back to Top */
+    #back-to-top {
+      position: fixed; right: 24px; bottom: 24px; z-index: 950;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--ink); color: #fff; border: none; cursor: pointer;
+      font-size: 16px; display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.2s;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    }
+    #back-to-top.show { opacity: 1; pointer-events: auto; }
+    #back-to-top:hover { transform: translateY(-2px); background: var(--accent); }
+
+    /* Search Empty State */
+    #empty-state {
+      display: none; text-align: center; padding: 64px 20px;
+      background: var(--surface); border: 1px solid var(--border); margin: 28px 0;
+    }
+    #empty-state p { color: var(--ink-soft); margin-bottom: 14px; }
+    #empty-state button {
+      padding: 8px 18px; background: var(--ink); color: #fff; border: none;
+      cursor: pointer; font-size: 13px; border-radius: 2px;
+    }
+
+    .hidden-item { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .shelf-grid { grid-template-columns: repeat(3, 1fr); }
+      .brief-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.span-7, .gallery-item.span-5, .gallery-item.span-4, .gallery-item.span-6 { grid-column: span 6; }
+      .world-card.span-6, .world-card.span-4 { grid-column: span 6; }
+    }
+    @media (max-width: 820px) {
+      .cover-spread { grid-template-columns: 1fr; }
+      .cover-visual { min-height: 280px; }
+      .cover-body, .cover-detail-cols { padding: 24px 20px; }
+      .cover-detail-cols { grid-template-columns: 1fr; gap: 18px; }
+      .case-grid, .biz-lead-grid, .biz-ticker-grid { grid-template-columns: 1fr; }
+      .longread-item { grid-template-columns: 1fr; padding: 22px 20px; gap: 14px; }
+      .lr-index { font-size: 22px; }
+      .shelf-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.span-7, .gallery-item.span-5, .gallery-item.span-4, .gallery-item.span-6,
+      .world-card.span-6, .world-card.span-4 { grid-column: span 12; }
+      .search-box input, .search-box input:focus { width: 160px; }
+      .footer-colophon { text-align: left; }
+    }
+    @media (max-width: 520px) {
+      .brief-grid, .shelf-grid { grid-template-columns: 1fr; }
+      .masthead { padding: 20px 16px 16px; }
+      main { padding: 20px 16px 64px; }
+      .nav-inner { padding: 10px 16px; }
+      .filter-strip { padding: 12px 16px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Masthead -->
+  <header class="masthead" id="top">
+    <div class="masthead-inner">
+      <div class="masthead-meta">
+        <span>VOL.001 · 创刊号</span>
+        <span>2026年12月6日 · 第49周</span>
+        <span>商业 · 营销 · 非虚构 · 文学 · 设计 · 科学</span>
+      </div>
+      <div class="masthead-title-row">
+        <h1 class="brand-title">见闻<span>WEEKLY</span></h1>
+        <p class="brand-tagline">每周精选全球值得细读的品牌实践、商业变局、视觉档案、非虚构长文与反常识研究。不追逐噪音，只保留有信息增量与审美质地的公共记录。</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation -->
+  <nav class="nav-bar" aria-label="栏目导航">
+    <div class="nav-inner">
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="#sec-01"><span class="num">01</span>封面专题</a>
+        <a class="nav-link" href="#sec-02"><span class="num">02</span>营销观察</a>
+        <a class="nav-link" href="#sec-03"><span class="num">03</span>商业与平台</a>
+        <a class="nav-link" href="#sec-04"><span class="num">04</span>创意档案</a>
+        <a class="nav-link" href="#sec-05"><span class="num">05</span>深度阅读</a>
+        <a class="nav-link" href="#sec-06"><span class="num">06</span>文学书架</a>
+        <a class="nav-link" href="#sec-07"><span class="num">07</span>世界见闻</a>
+      </div>
+      <div class="nav-tools">
+        <div class="search-box">
+          <input type="search" id="search-input" placeholder="搜索全刊关键词…" aria-label="搜索全刊关键词" />
+          <button class="search-clear" id="search-clear" title="清除搜索">×</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Category Filter Strip -->
+  <div class="filter-strip">
+    <div class="filter-pills" id="filter-pills">
+      <button class="pill active" data-filter="all">全部栏目</button>
+      <button class="pill" data-filter="cover">封面专题</button>
+      <button class="pill" data-filter="marketing">营销观察</button>
+      <button class="pill" data-filter="business">商业与平台</button>
+      <button class="pill" data-filter="creative">创意档案</button>
+      <button class="pill" data-filter="longread">深度阅读</button>
+      <button class="pill" data-filter="literature">文学书架</button>
+      <button class="pill" data-filter="world">世界见闻</button>
+    </div>
+    <div class="issue-count" id="issue-count">本期共收录 35 项内容</div>
+  </div>
+
+  <main>
+    <div id="empty-state">
+      <p>当前筛选或搜索条件下没有找到匹配内容。</p>
+      <button id="reset-btn">重置筛选与搜索</button>
+    </div>
+
+    <!-- ==================== 01 封面专题 ==================== -->
+    <section class="section-block" id="sec-01" data-section="cover">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-num">01</span>
+          <h2 class="section-title">封面专题</h2>
+          <span class="section-en">COVER STORY</span>
+        </div>
+        <span class="section-desc">当算法与 AI 吞噬内容生产，一场发生在海边的十万人文学实验</span>
+      </div>
+
+      <article class="searchable-item" data-category="cover">
+        <div class="cover-spread">
+          <div class="cover-visual">
+            <img src="https://m.yunnan.cn/pic/003/083/442/00308344271_8f4cd090.jpg"
+                 alt="第二届小红书文学节香港西九文化区会场"
+                 referrerpolicy="no-referrer"
+                 data-fallback-tag="01 COVER STORY"
+                 data-fallback-title="第二届小红书文学节：深港海边的十万人聚会"
+                 data-fallback-source="图源：央广网 / 2026-12-02" />
+            <div class="cover-visual-credit">第二届小红书文学节香港西九文化区「海边的聚会」现场 · 图源：央广网</div>
+          </div>
+          <div class="cover-body">
+            <div>
+              <div class="cover-kicker">COVER FEATURE · 平台文化与内容护城河</div>
+              <h3 class="cover-headline">把文学搬到深港海边：小红书为何在 AI 时代重押「普通人的真实写作」？</h3>
+              <p class="cover-deck">11月27日至29日，第二届小红书文学节首次跨越深圳蛇口与香港西九文化区，启用近8万平方米海滨公共空间，3天吸引超10万人到场。这不仅是一场面向市民的周末文化活动，更是内容平台在生成式 AI 浪潮下，对「人类一手生活经验」的一次高调确权。</p>
+              <div class="cover-stats">
+                <div>
+                  <div class="stat-num">10万+</div>
+                  <div class="stat-label">深港双城3天到场人次</div>
+                </div>
+                <div>
+                  <div class="stat-num">7万+</div>
+                  <div class="stat-label">身边写作大赛三年累计投稿</div>
+                </div>
+                <div>
+                  <div class="stat-num">63%+</div>
+                  <div class="stat-label">本届90后与00后作者占比</div>
+                </div>
+              </div>
+              <div class="cover-analysis">
+                <strong>编辑研判</strong>
+                当 AI 能以近乎零成本批量生产种草文案与攻略时，小红书最危险的竞品不是另一家社区，而是直接给出答案的 AI Agent。把麻醉医生、家政阿姨、大厂员工与水果摊母亲推上领奖台，本质上是在为平台最稀缺的资产——「不可被模型伪造的肉身细节」——建立文化溢价。
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <span style="font-family:var(--mono);font-size:11.5px;color:var(--ink-muted);">央广网 / 深圳侨报 · 2026-12-02</span>
+              <a class="source-link" href="https://m.yunnan.cn/system/2026/12/02/034207950.shtml" target="_blank" rel="noopener">阅读原始报道 →</a>
+            </div>
+          </div>
+        </div>
+        <div class="cover-detail-cols">
+          <div>
+            <h4>公开事实：从「水果摊」到「菜市场装置」的在场感</h4>
+            <p>活动以「生活观察」为主线，从近5000篇投稿中遴选百余篇普通人作品展出，并将获奖作者李清禾在《杭州四平米》中书写的母亲水果摊按原貌复原到现场；艺术家何志森带40名参与者走进30年历史的蛇口菜市场，用食材共创艺术装置。95后非职业作者刘陌凭《等我想起察苏镇8号的时候》获全场大奖，李敬泽、黎紫书、梁鸿、罗新、陈可辛等32位文化名人参与近30场对谈。深圳海上世界文化艺术中心3天客流因此翻倍。</p>
+          </div>
+          <div>
+            <h4>商业与品牌启示：为什么这类造节难以被简单复制？</h4>
+            <p>多数品牌做文化营销容易陷入「请名人站台 + 印金句打卡墙」的套路，但小红书文学节的底座是连续三年运转的「身边写作大赛」（总字数近1亿字，覆盖40余国、230余城）。先有长期沉淀的UGC供给池，再做线下策展放大，让自然口碑与平台品牌形象合流——对消费品牌而言，与其单点砸预算做一场高大上的艺术展，不如先建立一条能持续产出真实用户故事的内容管道。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 02 营销观察 ==================== -->
+    <section class="section-block" id="sec-02" data-section="marketing">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-num">02</span>
+          <h2 class="section-title">营销观察</h2>
+          <span class="section-en">MARKETING WATCH</span>
+        </div>
+        <span class="section-desc">4 个重点案例深度拆解 + 4 条本周精选快评</span>
+      </div>
+
+      <div class="case-grid">
+        <!-- Case 1 -->
+        <article class="case-card searchable-item" data-category="marketing">
+          <div class="media-frame">
+            <img src="https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/198246-XdRzo0jUXKR0v5IZ.jpg"
+                 alt="麦当劳 × EVA 联名变形玩具" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="MARKETING CASE" data-fallback-title="麦当劳 × EVA 餐品变形玩具联名" data-fallback-source="SocialBeta · 2026-12-06" />
+          </div>
+          <div class="case-content">
+            <div class="meta-row">
+              <span class="tag accent">重点拆解</span>
+              <span class="tag">餐饮 / 动漫IP</span>
+              <span>2026-12-06</span>
+            </div>
+            <h3 class="case-title">麦当劳 × EVA：从 66 元到 299 元，如何把餐品包装做成「分层收割」的收藏玩具？</h3>
+            <p class="case-summary">12月2日起，麦当劳内地携手《新世纪福音战士》上线三款可变形玩具，将初号机、2号机、零号机分别藏进炸鸡桶、薯条盒与可乐杯，可在日常餐品与可动机体之间自由切换，并同步落地全国21家主题门店。</p>
+            <div class="case-breakdown">
+              <div><b>传播背景：</b>常规餐饮联名已陷入「印贴纸+送纸袋」的审美疲劳，高客单周边成为提升客单价与话题度的核心抓手。</div>
+              <div><b>执行机制：</b>精准设置三档价格漏斗——59.9元套餐赠分波次镭射徽章/镭射票（12月2日与9日分批换新，拉动复购）；任意消费加价66元得变形玩具（每单限购3款不重复）；299元限量500份礼盒走抽签制，制造稀缺社交货币。</div>
+              <div><b>效果区分：</b>开售即在二次元与潮玩圈层引发自然晒单与二手溢价讨论；品牌自身App/小程序私域核销承担了主要转化承接。</div>
+              <div><b>可复用打法：</b>将品牌超级符号（薯条盒/炸鸡桶）与IP核心机制（机甲变形）做结构级融合，而非表面贴图，并用「基础复购档+核心加价档+极少量抽签档」覆盖不同付费意愿人群。</div>
+            </div>
+            <div class="case-foot">
+              <span>来源：SocialBeta / 麦当劳中国官网</span>
+              <a class="source-link" href="https://socialbeta.com/campaign/29081" target="_blank" rel="noopener">案例原文 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 2 -->
+        <article class="case-card searchable-item" data-category="marketing">
+          <div class="media-frame">
+            <img src="https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/24325-Vu3kcK3ySDY7wXY1.jpg"
+                 alt="星巴克 × 宝可梦冬日联名" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="MARKETING CASE" data-fallback-title="星巴克 × 宝可梦 30 周年跨店集章" data-fallback-source="SocialBeta · 2026-12-04" />
+          </div>
+          <div class="case-content">
+            <div class="meta-row">
+              <span class="tag accent">重点拆解</span>
+              <span class="tag">咖啡茶饮 / 线下动线</span>
+              <span>2026-12-04</span>
+            </div>
+            <h3 class="case-title">星巴克 × 宝可梦 30 周年：用 128 家门店画一张「跨店集章地图」</h3>
+            <p class="case-summary">11月28日上海三家主题店抢先亮相，12月1日起扩展至全国18城128家门店。除3款芝士醇拿铁与「御三家」精灵球布丁外，星巴克把整套游戏收集逻辑搬进了线下门店动线。</p>
+            <div class="case-breakdown">
+              <div><b>核心创意：</b>「开杯即开球」。14款精灵球盲盒杯套翻开即解锁随机宝可梦；专星送纸袋配可达鸭玩「30分钟可达鸭」谐音；两款互动马克杯分别在杯底藏彩蛋或内置闪电磁吸感应点亮。</div>
+              <div><b>执行机制：</b>核心设计是「训练家跨店集章体系」——消费者购买指定套餐获取集章册，需打卡4家不同门店集齐贴纸，方可39元换购旋转徽章奖牌。</div>
+              <div><b>可复用打法：</b>用「跨店任务」把单次尝鲜拉长成多次复购与城市探索，同时让外送（可达鸭）与堂食（皮卡丘）形成差异化物料，避免全渠道同质化。</div>
+            </div>
+            <div class="case-foot">
+              <span>来源：SocialBeta / LEC授权展</span>
+              <a class="source-link" href="https://socialbeta.com/campaign/29123" target="_blank" rel="noopener">案例原文 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 3 -->
+        <article class="case-card searchable-item" data-category="marketing">
+          <div class="media-frame">
+            <img src="https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-SxF2aoDXNReNer3P.jpg"
+                 alt="观夏 2027 羊年新春广告片数羊入梦" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="MARKETING CASE" data-fallback-title="观夏：2027，小羊不必做大事" data-fallback-source="SocialBeta · 2026-12-02" />
+          </div>
+          <div class="case-content">
+            <div class="meta-row">
+              <span class="tag accent">重点拆解</span>
+              <span class="tag">香氛快消 / 节日短片</span>
+              <span>2026-12-03</span>
+            </div>
+            <h3 class="case-title">观夏 2027 羊年新春《数羊入梦》：「小羊不必做大事」为何拿下本周最高票？</h3>
+            <p class="case-summary">抢跑2027丁未羊年节点，观夏赴新疆阿勒泰雪原拍摄新春首支短片，摒弃「年末复盘KPI、新年再冲一把」的宏大叙事，借「数羊入梦」讲了一个关于安心、慢下来和温暖过冬的朴素故事。</p>
+            <div class="case-breakdown">
+              <div><b>情绪洞察：</b>12月是全网焦虑感最高的「盘点季」，人人在数存款与目标；观夏反其道提出「2027，吃好睡好，小羊不必做大事」，精准击中都市人群的倦怠感。</div>
+              <div><b>内容延展：</b>除TVC外，品牌同步以小羊第一视角持续更新「小羊日记」，把短片情绪转化为陪伴型社媒连载，并在SocialBeta本周读者投票中位列最受欢迎案例第一。</div>
+              <div><b>可复用打法：</b>生肖营销不必硬凑「吉言谐音」，提炼动物本身的反内卷性格特质（如羊的温顺与入眠意象），更容易在同质化CNY大战中做出高辨识度。</div>
+            </div>
+            <div class="case-foot">
+              <span>来源：SocialBeta / 梅花网</span>
+              <a class="source-link" href="https://socialbeta.com/campaign/29149" target="_blank" rel="noopener">案例原文 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 4 -->
+        <article class="case-card searchable-item" data-category="marketing">
+          <div class="media-frame">
+            <img src="https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-BfeJfOljmcvw84S5.jpg"
+                 alt="On 昂跑上海马拉松应援" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="MARKETING CASE" data-fallback-title="On 昂跑：甩掉数据，追上感觉" data-fallback-source="SocialBeta · 2026-12-04" />
+          </div>
+          <div class="case-content">
+            <div class="meta-row">
+              <span class="tag accent">重点拆解</span>
+              <span class="tag">运动户外 / 赛事营销</span>
+              <span>2026-12-04</span>
+            </div>
+            <h3 class="case-title">On 昂跑上海马拉松：「甩掉数据，追上感觉」如何用反配速文案打穿严肃跑者？</h3>
+            <p class="case-summary">上马开赛前夕，On 昂跑在黄浦滨江沿线投放系列文案，跳出传统运动品牌堆砌PB、配速与热血口号的套路，喊出「陪你跑下去的不是数据，是感受」「心跳让杂音退场」。</p>
+            <div class="case-breakdown">
+              <div><b>执行机制：</b>情绪与实用双线并行——12月3日至5日推出17公里「赛道探路巴士」，直击上马后半程龙腾三桥等起伏难点，专设英文友好场并配专业配速讲解；体博会展台用风洞悬浮装置直观演示 LightSpray™ 鞋面轻盈感，同步发售两款樱桃木红上海限定配色跑鞋。</div>
+              <div><b>可复用打法：</b>「反数据焦虑」的感性沟通拉近人群距离，但转化底座仍是极度硬核的在地服务（后半程探路）与产品可视化（风洞悬浮），避免品牌表达流于空泛鸡汤。</div>
+            </div>
+            <div class="case-foot">
+              <span>来源：SocialBeta</span>
+              <a class="source-link" href="https://socialbeta.com/campaign/29162" target="_blank" rel="noopener">案例原文 →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4 Compact Briefs -->
+      <div class="brief-strip-title">本周营销快评 · QUICK TAKES</div>
+      <div class="brief-grid">
+        <article class="brief-card searchable-item" data-category="marketing">
+          <div class="media-frame">
+            <img src="https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/210618-KBEbV80u3d7_YouR.png"
+                 alt="腾讯把AI搬进深圳蛇口菜市场" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="AI MARKETING" data-fallback-title="腾讯 AI 改造深圳 36 年老菜场" data-fallback-source="SocialBeta · 2026-12-02" />
+          </div>
+          <div class="meta-row"><span class="tag">AI 落地</span><span>12-02</span></div>
+          <h3>腾讯把 AI 搬进 36 年老菜市场：不拼参数，帮摊主卖「三文鱼蛋糕」</h3>
+          <p>联合深大学生用 WorkBuddy、Miora 改造深圳蛇口菜场：公平秤放菜弹菜谱、拿起电话说需求就能打印塑封菜牌，三文鱼摊主借 AI 研发新品日销涨至十个。让技术营销走出发布会PPT。</p>
+          <a class="source-link" href="https://socialbeta.com/campaign/29150" target="_blank" rel="noopener">查看详情 →</a>
+        </article>
+
+        <article class="brief-card searchable-item" data-category="marketing">
+          <div class="media-frame">
+            <img src="https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/44754-PHjZKBcleB30odI6.jpg?x-oss-process=image/resize,m_fill,w_630,h_420,limit_0/auto-orient,1/format,jpg"
+                 alt="喜茶 heytea lab 杭州首店" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="RETAIL" data-fallback-title="喜茶 heytea lab 杭州首店" data-fallback-source="SocialBeta · 2026-12-05" />
+          </div>
+          <div class="meta-row"><span class="tag">新茶饮</span><span>12-05</span></div>
+          <h3>喜茶 heytea lab 杭州首店落地湖滨 88：一次性端出 16 款城市限定</h3>
+          <p>全球第三家 heytea lab 门店开业，同步集结 tea lab 实验线与杭州在地风味及周边。在茶饮价格战见顶后，喜茶正通过停止盲目下沉、回归高溢价实验店型重塑品牌势能。</p>
+          <a class="source-link" href="https://socialbeta.com/article/111546" target="_blank" rel="noopener">查看详情 →</a>
+        </article>
+
+        <article class="brief-card searchable-item" data-category="marketing">
+          <div class="meta-row"><span class="tag">海外户外</span><span>12-02</span></div>
+          <h3>《沙丘 3》上映前夕，巨型沙虫「吞噬」洛杉矶肯德基门店</h3>
+          <p>为给 12 月 18 日公映的《Dune: Part Three》预热，一座巨型沙虫装置被直接架设在洛杉矶一家肯德基餐厅外立面，以极具荒诞感的街头奇观撬动社媒自发打卡与二次传播。</p>
+          <a class="source-link" href="https://www.itsnicethat.com/?nicefeed" target="_blank" rel="noopener">查看来源 →</a>
+        </article>
+
+        <article class="brief-card searchable-item" data-category="marketing">
+          <div class="meta-row"><span class="tag">线下社群</span><span>12-04</span></div>
+          <h3>Short Sentence 在外滩源开出「针织俱乐部」：从卖单品转向经营一种爱好</h3>
+          <p>设计师品牌在上海洛克·外滩源打造限时空间，除发售限定彩虹条纹单品与过往典藏展示外，内设咖啡区与编织工作坊，将品牌核心工艺转化为可参与的线下兴趣社交场。</p>
+          <a class="source-link" href="https://socialbeta.com/article/111543" target="_blank" rel="noopener">查看详情 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 03 商业与平台 ==================== -->
+    <section class="section-block" id="sec-03" data-section="business">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-num">03</span>
+          <h2 class="section-title">商业与平台</h2>
+          <span class="section-en">BUSINESS &amp; PLATFORMS</span>
+        </div>
+        <span class="section-desc">平台生态演进、财报信号与硬核商业事件</span>
+      </div>
+
+      <div class="biz-lead-grid">
+        <article class="biz-lead searchable-item" data-category="business">
+          <div class="meta-row">
+            <span class="tag accent">平台动态</span>
+            <span class="tag">小红书</span>
+            <span>2026-12-03</span>
+          </div>
+          <h3>小红书加速推广「小红圈」：AI 搜索冲击下，为何要重做「贴吧与豆瓣小组」？</h3>
+          <p>内测一年多后，小红书近期通过官方私信与笔记入口向更广泛用户开放「小红圈」。面对 AI 搜索与 Personal Agent 分流「搜攻略即走」的工具型流量，小红书试图用强兴趣关系链留住用户。</p>
+          <div class="biz-kpi-row">
+            <div><div class="biz-kpi-val">932万</div><div class="biz-kpi-lbl">球迷圈加入人数</div></div>
+            <div><div class="biz-kpi-val">3×</div><div class="biz-kpi-lbl">群聊用户月打开频次</div></div>
+            <div><div class="biz-kpi-val">2.5×</div><div class="biz-kpi-lbl">群聊用户复购率</div></div>
+          </div>
+          <p style="font-size:13px;">据平台此前披露，站内群聊日活同比增近70%，超半数围绕兴趣主题；不过目前「圈子广场」入口仍藏在消息页右上角，对品牌 KOC 运营而言，垂直兴趣圈层的早期红利值得提前卡位。</p>
+          <div style="margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;font-size:12px;color:var(--ink-muted);">
+            <span>来源：投资界 / PEdaily</span>
+            <a class="source-link" href="https://news.pedaily.cn/202612/572809.shtml" target="_blank" rel="noopener">阅读全文 →</a>
+          </div>
+        </article>
+
+        <article class="biz-lead searchable-item" data-category="business">
+          <div class="meta-row">
+            <span class="tag accent">财报拆解</span>
+            <span class="tag">B 站</span>
+            <span>2026-11-25</span>
+          </div>
+          <h3>B 站 2026 Q3 财报：日均时长首破 2 小时，AI 行业广告暴涨近 95%</h3>
+          <p>11月24日，B站发布2026年Q3未经审计财报：总营收83.2亿元（同比+8%），经调整净利润8.28亿元（+5%），毛利率连升17个季度至37.3%。用户黏性创历史新高，但营收结构仍呈「广告单极驱动、游戏连续5季同比下滑」的分化格局。</p>
+          <div class="biz-kpi-row">
+            <div><div class="biz-kpi-val">121min</div><div class="biz-kpi-lbl">日均使用时长（新高）</div></div>
+            <div><div class="biz-kpi-val">+95%</div><div class="biz-kpi-lbl">AI 行业广告同比增速</div></div>
+            <div><div class="biz-kpi-val">+50%</div><div class="biz-kpi-lbl">搜索场景广告同比增速</div></div>
+          </div>
+          <p style="font-size:13px;">李旎在电话会透露，游戏、网服、数码家电、汽车与电商位列广告前五；家居家装（+50%）与鞋服（+40%）成为显著增量，印证 B 站中长视频正加速承接高客单决策品类的种草预算。</p>
+          <div style="margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;font-size:12px;color:var(--ink-muted);">
+            <span>来源：中国经营报</span>
+            <a class="source-link" href="http://www.cb.com.cn/index/show/gs1/cv/cv12550223133" target="_blank" rel="noopener">阅读全文 →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="biz-ticker-grid">
+        <article class="biz-ticker searchable-item" data-category="business">
+          <div class="meta-row"><span class="tag">科技治理</span><span>2026-11-25</span></div>
+          <h3>黄仁勋离职与 10 天闪电回归：英伟达的「创始人溢价」隐忧仍在</h3>
+          <p>11月中旬因与客户前高管婚外关系风波触发独立调查、黄仁勋一度闪电辞去 CEO 并由 CFO 暂代，随后十天内戏剧性回归。风波虽暂息，但《晚点》与《南方周末》均指出，高度绑定创始人的算力帝国已暴露出治理与接班人风险。</p>
+          <a class="source-link" href="https://news.southcn.com/node_64549305f1/" target="_blank" rel="noopener">南方周末追踪 →</a>
+        </article>
+
+        <article class="biz-ticker searchable-item" data-category="business">
+          <div class="media-frame">
+            <img src="https://socialbeta.oss-cn-hangzhou.aliyuncs.com/upload/38450-9ahrSxhpdULUKqd8.jpg?x-oss-process=image/resize,m_fill,w_675,h_450,limit_0/auto-orient,1/format,jpg"
+                 alt="NIKE全球首家跑步店" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="RETAIL STRATEGY" data-fallback-title="NIKE 全球首家跑步店落子上海" data-fallback-source="SocialBeta · 2026-11-27" />
+          </div>
+          <div class="meta-row"><span class="tag">线下零售</span><span>2026-11-27</span></div>
+          <h3>NIKE 全球首家跑步主题店落子上海新乐路：重注「垂直场景门店」</h3>
+          <p>面对 On 昂跑、HOKA 等垂直跑鞋品牌的贴身进攻，NIKE 将全球首家纯跑步概念店开在上海潮流与跑者密度极高的新乐路 158 号，集中呈现专业鞋款、训练服务与社群功能。</p>
+          <a class="source-link" href="https://socialbeta.com/article/111546" target="_blank" rel="noopener">查看报道 →</a>
+        </article>
+
+        <article class="biz-ticker searchable-item" data-category="business">
+          <div class="meta-row"><span class="tag">AI 创业</span><span>2026-12-04</span></div>
+          <h3>前字节 AI 制药负责人顾全全创立 Geodesic：预训练变「无聊」，算力转向湿实验室</h3>
+          <p>离开字节后创立 Geodesic Intelligence，前六个月算力投入即需 1000 万美元。顾全全在《晚点聊》坦言，通用预训练的「秘密正在减少」，真正的下一个 Scaling 富矿是用自建湿实验室闭环改造新药发现。</p>
+          <a class="source-link" href="https://podcasts.apple.com/vg/podcast/%E6%99%9A%E7%82%B9%E8%81%8A-latetalk/id1564877433" target="_blank" rel="noopener">收听晚点访谈 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 04 创意档案 ==================== -->
+    <section class="section-block" id="sec-04" data-section="creative">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-num">04</span>
+          <h2 class="section-title">创意档案</h2>
+          <span class="section-en">CREATIVE ARCHIVE</span>
+        </div>
+        <span class="section-desc">纸刊复兴、年度色彩与字体实验、纪实摄影与桌游包装</span>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-item span-7 searchable-item" data-category="creative">
+          <div class="media-frame">
+            <img src="https://m.itsnicethat.com/original_images/LIFE_Magazine_ISSUE-01_Mockup_Spread_9.jpg?class=w1440"
+                 alt="LIFE Magazine 重启创刊号内页" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="EDITORIAL DESIGN" data-fallback-title="LIFE Magazine 纸刊重启：Frank Lebon × John Malkovich" data-fallback-source="It's Nice That · 2026-12-02" />
+          </div>
+          <div class="gallery-body">
+            <div class="meta-row"><span class="tag accent">纸刊设计</span><span>It's Nice That · 2026-12-02</span></div>
+            <h3>LIFE 杂志重生：如何让 90 年影像传奇在 2026 年重返纸面？</h3>
+            <div class="en-sub">Life is reborn: inside the iconic magazine's relaunch</div>
+            <p>摄影总监 Eve Lyons 揭秘新版《LIFE》首期幕后：邀请 Frank Lebon 为演员 John Malkovich 拍摄黑白肖像跨页，并与 Spike Jonze、Aidan Zamiri、Stacy Kranitz 等当代视觉作者合作。大画幅留白与粗颗粒纪实肖像，重新确立了纸媒「慢视觉」的仪式感。</p>
+            <a class="source-link" href="https://www.itsnicethat.com/features/life-magazine-relaunch-eve-lyons-photography-publication-spotlight-021226" target="_blank" rel="noopener">浏览完整专访 →</a>
+          </div>
+        </article>
+
+        <article class="gallery-item span-5 searchable-item" data-category="creative">
+          <div class="media-frame">
+            <img src="https://mmx.prnewswire.com/media/MS2047764/20261204011431EST_image_1.jpg?id=OA3114641&p=medium"
+                 alt="Pantone 2027 年度代表色水漾蓝与 Monotype BioPlasm 字体" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="COLOR &amp; TYPE" data-fallback-title="PANTONE 14-4812 Aqua Splash × Linotype BioPlasm" data-fallback-source="Monotype / Pantone · 2026-12-04" />
+          </div>
+          <div class="gallery-body">
+            <div class="meta-row"><span class="tag" style="background:#E1F1F3;color:#276B74;">年度色 × 字体</span><span>2026-12-04</span></div>
+            <h3>Pantone 2027 年度色「水漾蓝」× Monotype 字体 BioPlasm：字如水面流光</h3>
+            <div class="en-sub">PANTONE 14-4812 Aqua Splash × Linotype BioPlasm™</div>
+            <p>继 2025 摩卡慕斯、2026 云舞白之后，Pantone 选定清透的蓝绿色 Aqua Splash 象征「休整后的重新行动」；蒙纳从 40 万款字库中挑出 2002 年诞生的实验字体 BioPlasm，以断续流动的笔画模拟水面气泡与光影张力。</p>
+            <a class="source-link" href="https://www.prnewswire.com/apac/zh/news-releases/monotype--bioplasm--pantone-2027--302957835.html" target="_blank" rel="noopener">查看发布详情 →</a>
+          </div>
+        </article>
+
+        <article class="gallery-item span-4 searchable-item" data-category="creative">
+          <div class="media-frame">
+            <img src="https://www.thisiscolossal.com/wp-content/uploads/2026/12/anonymous-9.jpg"
+                 alt="The Anonymous Project 复古柯达幻灯片收藏" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="PHOTOGRAPHY" data-fallback-title="The Anonymous Project: 致敬业余快照" data-fallback-source="Colossal · 2026-12-03" />
+          </div>
+          <div class="gallery-body">
+            <div class="meta-row"><span class="tag">摄影档案</span><span>Colossal · 2026-12-03</span></div>
+            <h3>The Anonymous Project：Lee Shulman 与已故大师 Martin Parr 的最后一次策展</h3>
+            <div class="en-sub">The Anonymous Project Celebrates the Amateur Snapshot</div>
+            <p>从 2017 年偶然买下一箱旧幻灯片开始，Shulman 抢救了跨越 75 年的柯达克罗姆业余家庭照。与 2025 年辞世的纪实大师 Martin Parr 共同遴选的展览《Turned Out Nice Again》，提醒人们最动人的画面往往来自毫无表演欲的日常抓拍。</p>
+            <a class="source-link" href="https://www.thisiscolossal.com/2026/12/the-anonymous-project-lee-shulman-martin-parr-amateur-photography/" target="_blank" rel="noopener">欣赏作品集 →</a>
+          </div>
+        </article>
+
+        <article class="gallery-item span-4 searchable-item" data-category="creative">
+          <div class="media-frame">
+            <img src="https://m.itsnicethat.com/original_images/stocksy-existential-grammar-creative-industry-itsnicethat-9.jpg?class=w1080"
+                 alt="Stocksy Existential Grammar 视觉研究" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="VISUAL CULTURE" data-fallback-title="Stocksy: Existential Grammar 图像语法报告" data-fallback-source="It's Nice That · 2026-12-02" />
+          </div>
+          <div class="gallery-body">
+            <div class="meta-row"><span class="tag">视觉趋势</span><span>It's Nice That · 2026-12-02</span></div>
+            <h3>Stocksy《Existential Grammar》：合成图像泛滥时代，照片如何重新工作？</h3>
+            <div class="en-sub">More than a trend report — how images work now</div>
+            <p>不同于罗列流行色的年度预测，这份视觉研究探讨了当受众对完美平滑的 AI 画面产生本能警惕后，微小的构图失衡、非标准打光与真实肌理如何重新成为建立品牌信任的视觉语法。</p>
+            <a class="source-link" href="https://www.itsnicethat.com/articles/stocksy-existential-grammar-trend-report-creative-industry-sponsored-content-021226" target="_blank" rel="noopener">阅读报告解读 →</a>
+          </div>
+        </article>
+
+        <article class="gallery-item span-4 searchable-item" data-category="creative">
+          <div class="gallery-body" style="justify-content:space-between;">
+            <div>
+              <div class="meta-row"><span class="tag">摄影书 / 衍生设计</span><span>2026-12-03</span></div>
+              <h3>马格南大师 Alex Webb 新作《Walking Blues》与 A24 影迷桌游《Audition》</h3>
+              <div class="en-sub">Aperture Photobook &amp; Studio Fisk × A24 Board Game</div>
+              <p>两组值得收入灵感库的实体设计：Aperture 推出街头色彩大师 Alex Webb 新摄影集《Walking Blues》，以布鲁斯音乐的切分节奏组织高密度城市切片；另一边，独立电影公司 A24 联手 Studio Fisk 推出插画包装桌游《Audition》，让玩家轮流扮演选角导演，用荒诞指令演绎电影台词，堪称影迷向品牌周边的范本。</p>
+            </div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;">
+              <a class="source-link" href="https://www.itsnicethat.com/articles/alex-webb-walking-blues-publication-photography-project-031226" target="_blank" rel="noopener">Alex Webb 专访 →</a>
+              <a class="source-link" href="https://www.itsnicethat.com/?nicefeed" target="_blank" rel="noopener">A24 桌游动态 →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 05 深度阅读 ==================== -->
+    <section class="section-block" id="sec-05" data-section="longread">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-num">05</span>
+          <h2 class="section-title">深度阅读</h2>
+          <span class="section-en">LONGREADS &amp; NONFICTION</span>
+        </div>
+        <span class="section-desc">近 30 天值得留出整块时间细读的非虚构报道、人物特写与深度对谈</span>
+      </div>
+
+      <div class="longread-list">
+        <!-- Longread 1 -->
+        <article class="longread-item no-thumb searchable-item" data-category="longread">
+          <div class="lr-index">01</div>
+          <div class="lr-body">
+            <div class="meta-row">
+              <span class="tag accent">社会人物</span>
+              <span>南方周末 · 2026-11-24</span>
+            </div>
+            <h3>78岁，仍在「峡谷」里战斗｜银发玩家</h3>
+            <p class="lr-summary">在成都 BSG 银龄电竞战队，9 名成员平均年龄超过 65 岁，退休前做过法律、护士、会计与工程师。78 岁的刘淑华早上六点喂完猫和金鱼、买完菜，骑共享单车去训练室化身「紫瞳」，连练两盘加里奥，不懂的装备和走位就向 AI 请教。报道冷静记录了他们为了战术争吵、顶着白内障术后眼疲劳坚持直播的日常。</p>
+            <div class="lr-reason"><span>推荐理由</span>没有把老年电竞拍成猎奇的「夕阳红正能量」，而是诚实写出了衰老的物理代价（视力退化、手速跟不上）与重新获得「同伴与秩序」的精神补偿。</div>
+            <a class="source-link" href="https://news.southcn.com/node_64549305f1/3c4e6f7bb1.shtml" target="_blank" rel="noopener">阅读全文（南方网/南方周末）→</a>
+          </div>
+        </article>
+
+        <!-- Longread 2 -->
+        <article class="longread-item searchable-item" data-category="longread">
+          <div class="lr-index">02</div>
+          <div class="lr-body">
+            <div class="meta-row">
+              <span class="tag accent">产业链调查</span>
+              <span>三联生活周刊（2026年第48期） · 2026-11-30</span>
+            </div>
+            <h3>小众水果出道记：芭乐、无花果、莲雾的供应链真相</h3>
+            <p class="lr-summary">从区域土特产变成全国茶饮店爆款与生鲜平台常客，一颗原本极难保鲜的小众水果背后，隐藏着品种驯化、冷链分级、渠道话语权与卡车司机的漫长接力。《三联》延续「中国新特产」系列田野视野，拆解了日常吃穿用度背后那些看不见的毛细血管。</p>
+            <div class="lr-reason"><span>推荐理由</span>对做消费品与茶饮策划的人尤其有启发：前端营销都在讲「地域限定风味」，真正决定一个品类能不能活过一季的，往往是后端供应链能否在风味与损耗之间找到平衡点。</div>
+            <a class="source-link" href="https://zdjumplink.lifeweek.com.cn/appforzd/createLinks.html?params=%7B%22contentType%22:%209,%22id%22:%201,%22magazineIssue%22:1417,%22magazineEditionId%22:5307,%22url%22:%22%22%7D" target="_blank" rel="noopener">前往三联中读 →</a>
+          </div>
+          <div class="lr-thumb">
+            <div class="media-frame">
+              <img src="http://zdimg.lifeweek.com.cn/bg/20261124/1795494058065qldpf.jpg"
+                   alt="三联生活周刊 小众水果出道记" loading="lazy" referrerpolicy="no-referrer"
+                   data-fallback-tag="LONGREAD" data-fallback-title="三联生活周刊：小众水果出道记" data-fallback-source="2026年第48期" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Longread 3 -->
+        <article class="longread-item no-thumb searchable-item" data-category="longread">
+          <div class="lr-index">03</div>
+          <div class="lr-body">
+            <div class="meta-row">
+              <span class="tag">深度调查</span>
+              <span>南方周末 · 2026-12-02</span>
+            </div>
+            <h3>退休金流向直播间：老年在线教培，一条高增长的隐秘赛道</h3>
+            <p class="lr-summary">与「财商教父」周文强团队被查（源起南周此前卧底调查《一元引流，天价卖课》）同期刊发。文章切入少有人系统拆解的银发在线教培市场——从国画、声乐到「AI致富课」，低价引流、私域陪伴与高价课转化的漏斗，正在精准收割中国老人的退休金与孤独感。</p>
+            <div class="lr-reason"><span>推荐理由</span>与上一篇《银发玩家》对照阅读极具张力：同样是面对老龄化社会的数字迁徙，一边是主动建立社群的快乐，另一边则是算法与话术构筑的围猎陷阱。</div>
+            <a class="source-link" href="https://news.southcn.com/node_64549305f1/" target="_blank" rel="noopener">查看南方周末专题 →</a>
+          </div>
+        </article>
+
+        <!-- Longread 4 -->
+        <article class="longread-item searchable-item" data-category="longread">
+          <div class="lr-index">04</div>
+          <div class="lr-body">
+            <div class="meta-row">
+              <span class="tag">电影对谈</span>
+              <span>MUBI Notebook · 2026-11-27</span>
+            </div>
+            <h3>灵魂的共享：滨口龙介谈新作《All of a Sudden》与彼此照料</h3>
+            <div class="lr-en">A Sharing of Souls: Ryûsuke Hamaguchi Discusses "All of a Sudden"</div>
+            <p class="lr-summary">日本导演滨口龙介与 MUBI 深度对谈，回溯获奖新作的创作源起：两个原本陌生的人如何在日常交谈的缝隙里建立脆弱而坚韧的友谊，以及电影镜头如何不越界地呈现「照料他人」这一朴素命题。</p>
+            <div class="lr-reason"><span>推荐理由</span>滨口龙介一向擅长把看似平淡的对话拍出惊人的心理暗流，这篇访谈几乎是一堂关于「如何倾听人物、克制戏剧冲突」的叙事大师课。</div>
+            <a class="source-link" href="https://mubi.com/es/notebook/posts/table-of-contents-notebook-special-2026" target="_blank" rel="noopener">阅读 MUBI Notebook →</a>
+          </div>
+          <div class="lr-thumb">
+            <div class="media-frame">
+              <img src="https://images.mubicdn.net/images/notebook/post_spotlight_images/11569/cache-11569-1778735752/images-w1280.jpg?size=800x"
+                   alt="MUBI Notebook 电影评论专题" loading="lazy" referrerpolicy="no-referrer"
+                   data-fallback-tag="CINEMA" data-fallback-title="MUBI Notebook: 滨口龙介访谈" data-fallback-source="MUBI · 2026-11-27" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Longread 5 -->
+        <article class="longread-item no-thumb searchable-item" data-category="longread">
+          <div class="lr-index">05</div>
+          <div class="lr-body">
+            <div class="meta-row">
+              <span class="tag">国际政经</span>
+              <span>The New Yorker · 2026-11</span>
+            </div>
+            <h3>热潮与反噬：当 AI 数据中心成为美国中期选举的火药桶</h3>
+            <div class="lr-en">Boom and Backlash — The Political Scene, The New Yorker</div>
+            <p class="lr-summary">《纽约客》编辑部复盘 2026 年 AI 议题在公共政治中的剧烈转向：不再是抽象的「奇点恐慌」，而是地方社区对数据中心抢占电力与水源的直接抵制、实验性 AI Agent 失控事件，以及算力龙头供应链风波与 Anthropic 迈向公开市场带来的权力重组。</p>
+            <div class="lr-reason"><span>推荐理由</span>跳出硅谷技术布道视角，从地方选民、电网负荷与公共政策三个切口，看清 2026 年末技术乐观主义遭遇的真实阻力。</div>
+            <a class="source-link" href="https://podcasts.apple.com/us/podcast/the-political-scene-the-new-yorker/id268213039" target="_blank" rel="noopener">收听 / 阅读详情 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 06 文学书架 ==================== -->
+    <section class="section-block" id="sec-06" data-section="literature">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-num">06</span>
+          <h2 class="section-title">文学书架</h2>
+          <span class="section-en">LITERARY SHELF</span>
+        </div>
+        <span class="section-desc">当代非虚构、短篇小说、科幻寓言、晚年回忆与自然书写</span>
+      </div>
+
+      <div class="shelf-grid">
+        <article class="book-card searchable-item" data-category="literature">
+          <div class="book-jacket tone-1">
+            <div class="bj-pub">宁波出版社 · 2026</div>
+            <div class="bj-title">两地秋</div>
+            <div class="bj-author">钱利娜 著</div>
+          </div>
+          <h3>《两地秋》</h3>
+          <div class="book-meta">钱利娜 · 长篇非虚构</div>
+          <p class="book-desc">诗人出身的作者耗时十年深入福建长乐与广东台山侨乡，用双重第一人称口述串联起六组跨洋家庭的命运。</p>
+          <div class="book-val">文学价值：主动拆解了浪漫化的乡愁滤镜，以节制克制的笔调写出了底层侨民「刻苦的真实」与两地撕裂。</div>
+          <a class="source-link" href="https://www.chinanews.com.cn/cul/2026/11-16/10732949.shtml" target="_blank" rel="noopener">书评与研讨报道 →</a>
+        </article>
+
+        <article class="book-card searchable-item" data-category="literature">
+          <div class="book-jacket tone-2">
+            <div class="bj-pub">浦睿文化 · 2026</div>
+            <div class="bj-title">雪山上的猴子</div>
+            <div class="bj-author">胡安焉 著</div>
+          </div>
+          <h3>《雪山上的猴子》</h3>
+          <div class="book-meta">胡安焉 · 短篇小说集</div>
+          <p class="book-desc">《我在北京送快递》作者首部短篇小说集，收录 10 篇聚焦都市漂泊者与困在不理想工作中的年轻人的故事。</p>
+          <div class="book-val">文学价值：延续了前作平实冷静的观察力，但转向虚构后多出了一层轻盈的幽默与戏谑反讽。</div>
+          <a class="source-link" href="https://m.bjnews.com.cn/detail/1767927332168772.html" target="_blank" rel="noopener">新京报书评介绍 →</a>
+        </article>
+
+        <article class="book-card searchable-item" data-category="literature">
+          <div class="book-jacket tone-3">
+            <div class="bj-pub">国文出版社 · 2026.09</div>
+            <div class="bj-title">万物源起</div>
+            <div class="bj-author">[韩] 金宝英 著 / 张纬 译</div>
+          </div>
+          <h3>《万物源起》</h3>
+          <div class="book-meta">金宝英 · 科幻短篇集 · 豆瓣 8.1</div>
+          <p class="book-desc">入围美国国家图书奖翻译文学奖。6 篇设定极为锋利的故事：人类灭绝后的机器人文明、长出鳞片的王、活在过去的意识。</p>
+          <div class="book-val">文学价值：以东方哲学内核驱动去人类中心主义硬科幻，奉俊昊盛赞其「本身就是令人叹为观止的电影」。</div>
+          <a class="source-link" href="https://lib.tsgzy.edu.cn/col/1474949492404/2026/10/09/1791510044474.html" target="_blank" rel="noopener">书目详情 →</a>
+        </article>
+
+        <article class="book-card searchable-item" data-category="literature">
+          <div class="book-jacket tone-4">
+            <div class="bj-pub">后浪 · 2026</div>
+            <div class="bj-title">活着，还活着呢！</div>
+            <div class="bj-author">[英] 戴安娜·阿西尔 著</div>
+          </div>
+          <h3>《活着，还活着呢！》</h3>
+          <div class="book-meta">戴安娜·阿西尔 · 回忆录 / 随笔</div>
+          <p class="book-desc">《暮色将尽》出版近十年后，这位传奇女编辑在 98 岁生日前夕写下续作，坦诚记录 91 岁搬进养老院后的最后十年。</p>
+          <div class="book-val">文学价值：毫无说教与自怜，以一种近乎尖锐的清醒与尽兴感，消解了现代人对衰老的集体恐惧。</div>
+          <a class="source-link" href="https://culture.ifeng.com/c/8pmADpIACBv" target="_blank" rel="noopener">新书推介 →</a>
+        </article>
+
+        <article class="book-card searchable-item" data-category="literature">
+          <div class="book-jacket tone-5">
+            <div class="bj-pub">商务印书馆 · 2026</div>
+            <div class="bj-title">去岛屿</div>
+            <div class="bj-author">[英] 凯瑟琳·杰米 著</div>
+          </div>
+          <h3>《去岛屿》</h3>
+          <div class="book-meta">凯瑟琳·杰米 · 自然随笔</div>
+          <p class="book-desc">苏格兰民族诗人首部引进中文世界的散文集，14 篇行走笔记穿行于苏格兰离岛、北极与挪威，交织考古与医学人文。</p>
+          <div class="book-val">文学价值：英国「新自然书写」代表作，拒绝浪漫抒情，用诗人的精确度捕捉荒野与人类痕迹的冷冽边界。</div>
+          <a class="source-link" href="https://culture.ifeng.com/c/8pmADpIACBv" target="_blank" rel="noopener">新书推介 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 07 世界见闻 ==================== -->
+    <section class="section-block" id="sec-07" data-section="world">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-num">07</span>
+          <h2 class="section-title">世界见闻</h2>
+          <span class="section-en">WORLD &amp; CURIOSITIES</span>
+        </div>
+        <span class="section-desc">物理前沿、气候实测数据、演化哲学与科技冷知识</span>
+      </div>
+
+      <div class="world-grid">
+        <article class="world-card span-6 searchable-item" data-category="world">
+          <div class="media-frame contain">
+            <img src="https://climateactiontracker.org/media/images/CAT_2026-11-12_Graph_CAT-Thermometer_4Bars_Ann.width-777.png"
+                 alt="Climate Action Tracker 2026 全球升温预测温度计图表" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="DATA CHART" data-fallback-title="2026 全球升温预测：现行政策指向 2.7°C" data-fallback-source="Climate Action Tracker · 2026-11-12" />
+          </div>
+          <div class="meta-row"><span class="tag accent">气候数据</span><span>Climate Action Tracker · 2026-11-12</span></div>
+          <h3>全球气候行动停滞五年：即便兑现全部净零承诺，世界仍将越过 1.5°C 红线</h3>
+          <div class="en-sub">Without rapid action, the world is heading to irrecoverable overshoot</div>
+          <p>COP31 期间发布的最新升温模型显示：按现行政策，本世纪末全球将升温 2.7°C（较去年预测的 2.6°C 反而恶化）；即便各国 100% 落实所有 2030/2035 目标与净零承诺，最乐观情景仍达 1.9°C。过去五年全球减排的正负进展几乎相互抵消。</p>
+          <a class="source-link" href="https://climateactiontracker.org/publications/warming-projections-global-update-2026/" target="_blank" rel="noopener">查看完整数据报告 →</a>
+        </article>
+
+        <article class="world-card span-6 searchable-item" data-category="world">
+          <div class="media-frame contain">
+            <img src="https://ourworldindata.org/grapher/global-temperature-anomalies-by-el-nino-la-nina-and-month.png?imPreset=twitter"
+                 alt="Our World in Data 厄尔尼诺与拉尼娜全球月度温度异常图" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="DATA VISUALIZATION" data-fallback-title="1950–2026 厄尔尼诺与拉尼娜月度温度异常" data-fallback-source="Our World in Data · 2026-11-11" />
+          </div>
+          <div class="meta-row"><span class="tag">数据可视化</span><span>Our World in Data · 2026-11-11</span></div>
+          <h3>厄尔尼诺与拉尼娜百年温度异常图谱：为什么连「降温年」都在变热？</h3>
+          <div class="en-sub">Global temperature anomalies by El Niño and La Niña and month</div>
+          <p>基于 1950 至 2026 年海洋尼诺指数与海陆表面温差对比，该交互式图谱直观揭示了一个反直觉的事实：近年来即便处于传统意义上带来降温的拉尼娜（La Niña）年份，全球月均温也已显著高于上世纪最强的厄尔尼诺峰值。</p>
+          <a class="source-link" href="https://ourworldindata.org/grapher/global-temperature-anomalies-by-el-nino-la-nina-and-month" target="_blank" rel="noopener">打开交互图表 →</a>
+        </article>
+
+        <article class="world-card span-4 searchable-item" data-category="world">
+          <div class="media-frame">
+            <img src="https://www.quantamagazine.org/wp-content/uploads/2026/10/Qualia-Muon-Fusion-cr.Oleg-Borodin-Lede-scaled.webp"
+                 alt="Quanta Magazine 冷聚变与奇异原子插画" loading="lazy" referrerpolicy="no-referrer"
+                 data-fallback-tag="PHYSICS" data-fallback-title="冷聚变之梦与奇异原子" data-fallback-source="Quanta Magazine · 2026-11-02" />
+          </div>
+          <div class="meta-row"><span class="tag">前沿物理</span><span>Quanta Magazine · 2026-11-02</span></div>
+          <h3>冷聚变之梦死透了吗？物理学家正用「奇异原子」拓展边界</h3>
+          <div class="en-sub">Is There Anything Left in the Dream of Cold Fusion?</div>
+          <p>自 1989 年丑闻以来，「冷聚变」几乎成了科学界的禁忌词。但剑桥科学哲学家 Huw Price 与物理作者 George Musser 指出，学界对冷聚变的本能排斥掩盖了一批真实而严肃的 μ 子催化聚变与奇异原子研究——它未必能解决能源危机，却在迫使人们反思科学界的「风险厌恶」心理。</p>
+          <a class="source-link" href="https://www.quantamagazine.org/is-there-anything-left-in-the-dream-of-cold-fusion-20261102/" target="_blank" rel="noopener">阅读 Quanta 原文 →</a>
+        </article>
+
+        <article class="world-card span-4 searchable-item" data-category="world">
+          <div class="meta-row"><span class="tag">演化与哲学</span><span>Aeon Magazine · 2026-11-02</span></div>
+          <h3>被嘲笑两百年的拉马克正在「翻案」？自我造就的世界</h3>
+          <div class="en-sub">The self-making world — Aeon</div>
+          <p>教科书里，「用进废退」的拉马克常被当作达尔文自然选择学说的反面陪衬。Aeon 这篇思想长文梳理了当代发育生物学与生态位构建理论的新证据：生物并非被动等待基因突变与环境筛选的木偶，它们在主动重塑自身与环境的过程中，本身就在改写演化轨迹。</p>
+          <a class="source-link" href="https://podcasts.apple.com/be/podcast/the-self-making-world/id1858158703?i=1000799392809" target="_blank" rel="noopener">收听 / 查看 Aeon →</a>
+        </article>
+
+        <article class="world-card span-4 searchable-item" data-category="world">
+          <div class="meta-row"><span class="tag">科技奇闻</span><span>MIT Technology Review · 2026-11</span></div>
+          <h3>「创业公司尸体」的 AI 来生：一门收购失败公司数据的新生意</h3>
+          <div class="en-sub">Tech death support: giving failed startups' data an afterlife in AI</div>
+          <p>绝大多数创业公司最终都会倒闭，但它们烧钱多年积累的行业垂直数据、用户交互日志与代码资产，正在大模型「数据枯竭期」成为抢手货。MIT 科技评论11/12月刊披露了一批专门充当「科技入殓师」的新中介，把死去初创公司的遗产打包卖给 AI 训练场。</p>
+          <a class="source-link" href="https://www.magzter.com/US/MIT-Technology-Review/MIT-Technology-Review/Technology/2567507" target="_blank" rel="noopener">查看当期目录 →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">见闻 WEEKLY</div>
+        <p class="footer-note">所有事实、数据与引文均基于公开一手报道及机构原出处整理，版权归原媒体与作者所有。刊内编辑点评仅代表本刊独立视角。</p>
+      </div>
+      <div class="footer-colophon">
+        <div>ISSUE VOL.001 · DEC 06, 2026</div>
+        <div>CURATED DIGITAL EDITION · 35 ITEMS</div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" title="返回顶部" aria-label="返回顶部">↑</button>
+
+  <script>
+    (function () {
+      // 1. Graceful Image Fallback (editorial typographic plate)
+      function applyFallback(img) {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        const frame = img.closest('.media-frame, .cover-visual');
+        if (!frame) return;
+        const tag = img.dataset.fallbackTag || 'ARCHIVE';
+        const title = img.dataset.fallbackTitle || img.alt || '见闻 WEEKLY';
+        const source = img.dataset.fallbackSource || 'VOL.001 · 2026.12.06';
+        const plate = document.createElement('div');
+        plate.className = 'fallback-plate';
+        plate.innerHTML =
+          '<div class="fp-top"><span>' + tag + '</span><span>VOL.001</span></div>' +
+          '<div class="fp-title">' + title + '</div>' +
+          '<div class="fp-foot">' + source + '</div>';
+        img.style.display = 'none';
+        frame.appendChild(plate);
+      }
+
+      document.querySelectorAll('img').forEach(function (img) {
+        img.addEventListener('error', function () { applyFallback(img); });
+        if (img.complete && img.naturalWidth === 0) { applyFallback(img); }
+      });
+
+      // 2. Filter & Search Logic
+      const pills = document.querySelectorAll('#filter-pills .pill');
+      const searchInput = document.getElementById('search-input');
+      const searchClear = document.getElementById('search-clear');
+      const items = document.querySelectorAll('.searchable-item');
+      const sections = document.querySelectorAll('.section-block');
+      const countEl = document.getElementById('issue-count');
+      const emptyState = document.getElementById('empty-state');
+      const resetBtn = document.getElementById('reset-btn');
+
+      let currentFilter = 'all';
+
+      function updateView() {
+        const q = searchInput.value.trim().toLowerCase();
+        searchClear.style.display = q ? 'block' : 'none';
+        let visibleCount = 0;
+
+        items.forEach(function (el) {
+          const cat = el.dataset.category;
+          const matchCat = currentFilter === 'all' || cat === currentFilter;
+          const text = el.textContent.toLowerCase();
+          const matchSearch = !q || text.indexOf(q) !== -1;
+          if (matchCat && matchSearch) {
+            el.classList.remove('hidden-item');
+            visibleCount++;
+          } else {
+            el.classList.add('hidden-item');
+          }
+        });
+
+        sections.forEach(function (sec) {
+          const visibleInSec = sec.querySelectorAll('.searchable-item:not(.hidden-item)').length;
+          sec.style.display = visibleInSec > 0 ? '' : 'none';
+        });
+
+        countEl.textContent = (currentFilter === 'all' && !q)
+          ? '本期共收录 ' + items.length + ' 项内容'
+          : '已筛选出 ' + visibleCount + ' / ' + items.length + ' 项内容';
+
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          pills.forEach(function (p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+          currentFilter = pill.dataset.filter;
+          updateView();
+        });
+      });
+
+      searchInput.addEventListener('input', updateView);
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        updateView();
+        searchInput.focus();
+      });
+      resetBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        currentFilter = 'all';
+        pills.forEach(function (p) { p.classList.toggle('active', p.dataset.filter === 'all'); });
+        updateView();
+      });
+
+      // 3. Reading Progress & Back to Top & Nav Scroll Spy
+      const progressBar = document.getElementById('progress-bar');
+      const backToTop = document.getElementById('back-to-top');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + '%';
+        backToTop.classList.toggle('show', scrollTop > 420);
+
+        let activeId = '';
+        sections.forEach(function (sec) {
+          if (sec.style.display === 'none') return;
+          const top = sec.getBoundingClientRect().top;
+          if (top <= 130) activeId = sec.id;
+        });
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + activeId);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      updateView();
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
